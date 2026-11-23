@@ -27,6 +27,9 @@ mise --help # Show help for mise commands.
 make fmt # Run formatters on project's code.
 make lint # Run linters on project's code.
 
+# rendertest
+mise run rendertest:update-snapshots # Update the snapshots of the template tests. `make test` only compares them.
+
 # golang
 make gogenerate # Run go generate to create any generated code, such as protobufs or Kubernetes CRDs.
 go mod tidy # Ensure your go.mod and go.sum files are up to date.
@@ -45,6 +48,7 @@ go mod tidy # Ensure your go.mod and go.sum files are up to date.
 * `.vscode/`: VSCode configuration files
 * `templates/`: Templates for generating project files, such as `AGENTS.md.tpl` for the AGENTS.md file. Used in stencil-modules to define the structure and content of generated files.
 * `.snapshots/`: Contains snapshot files for testing template rendering outputs.
+* `testdata/snapshots/`: Contains the snapshots of `rendertest` tests, at `testdata/snapshots/<test name>/<file path>`.
 <!-- <<Stencil::Block(directoryStructureCustom)>> -->
 
 <!-- <</Stencil::Block>> -->
@@ -63,6 +67,7 @@ If you need more context, you can find more information in `docs/` directory.
 ## Boundaries
 
 ### Always
+- Use `rendertest` instead of `stenciltest` for new template tests
 - Run `go mod tidy` after adding, removing or upgrading Go dependencies
 - Run `make gogenerate` after modifying protobuf definitions or interfaces with generated code
 - Add context to errors using `fmt.Errorf("...: %w", err)`
