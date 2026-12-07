@@ -2,6 +2,4 @@
 
 module github.com/getoutreach/stencil-template-base
 
-go 1.25.0
-
-toolchain go1.25.7
+go 1.27.4
