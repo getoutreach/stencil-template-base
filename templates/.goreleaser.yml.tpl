@@ -17,7 +17,6 @@ builds:
       - arm64
     ldflags:
       - '-w -s -X "github.com/getoutreach/gobox/pkg/app.Version=v{{`{{ .Version }}`}}"'
-      - '-X "main.HoneycombTracingKey={{`{{ .Env.HONEYCOMB_APIKEY }}`}}"'
     env:
       - CGO_ENABLED=0
 archives: []
